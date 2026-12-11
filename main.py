@@ -12,14 +12,16 @@ import os
 
 
 def solve(data):
-    t = list(map(int, data.split()))
-    n = t[0]
-    m = t[1]
+    it = map(int, data.split())
+    n = next(it)
+    m = next(it)
     if m == 0:
         return 0 if n < 2 else -1
     if m < n - 1:
         return -1  # fewer edges than a spanning tree needs
-    ks = [(t[i + 2] << 32) | (t[i] << 16) | t[i + 1] for i in range(2, 3 * m + 2, 3)]
+    # zip pulls three ints per edge off the same iterator: no intermediate
+    # list of all ints and no index arithmetic.
+    ks = [(w << 32) | (u << 16) | v for u, v, w in zip(it, it, it)]
     ks.sort()
     p = list(range(n))
     sz = [1] * n
